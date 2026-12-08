@@ -101,6 +101,14 @@ test('Rundung: Summe der gerundeten Posten, Ergebnis = Vorauszahlungen − Koste
   eq(x.saldo, r2(12 - 66.66));
   eq(x.abschlagVorschlag, Math.ceil(x.summe / 365 * 365 / 12));
 });
+test('Neue Vorauszahlung: nur ein eingetragener Betrag kommt ins Anschreiben, nie der Vorschlag', () => {
+  const mv = [0, 1].map(i => ({ wohnungId: `w${i}`, mieter: `M${i}`, von: '2025-01-01', bis: '2025-12-31', vorauszahlungen: Array(12).fill(10) }));
+  mv[1].neuerAbschlag = 75;
+  const r = szenario({ flaechen: [1, 1], mv, kosten: [{ name: 'A', betrag: 1000, schluessel: 'flaeche' }] });
+  wahr(r.mieter[0].abschlagVorschlag > 0, 'Vorschlag fehlt');
+  eq(r.mieter[0].neuerAbschlag, null, 'ohne Eintrag:');
+  eq(r.mieter[1].neuerAbschlag, 75, 'mit Eintrag:');
+});
 test('Prüfung: überschneidende Mietzeiträume und Zählerstand neu < alt sind Fehler', () => {
   const r = szenario({
     mv: [{ wohnungId: 'w0', mieter: 'A', von: '2025-01-01', bis: '2025-06-30', zaehler: { kw: { alt: 10, neu: 5 } } },

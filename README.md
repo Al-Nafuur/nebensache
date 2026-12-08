@@ -19,6 +19,7 @@ lässt sich auf PC, Tablet und Handy wie eine App installieren.
 - Prüfungen: fehlende oder unplausible Zählerstände, überschneidende Mietzeiträume,
   Zählerstand beim Mieterwechsel, Leerstand, fehlende Angaben
 - Ergebnis je Mieter mit Nachzahlung/Guthaben und Vorschlag für die neue Vorauszahlung
+  (ins Anschreiben kommt nur ein selbst eingetragener Betrag)
 - Anschreiben je Mieter (A4, Fensterumschlag) mit eigenem Logo und Absender –
   die Berechnung jedes Postens ist für den Mieter nachvollziehbar aufgeführt
 - Neues Jahr aus dem Vorjahr: Mieter, Zählerstände (neu → alt), Kostenarten und Vorauszahlungen werden übernommen

@@ -7,7 +7,7 @@ import { berechne } from './calc.js';
 import * as S from './store.js';
 import { brief } from './print.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 const { esc } = F;
 
 let daten = S.laden();
@@ -350,11 +350,11 @@ function viewErgebnis(o, j) {
         <td>${esc(x.w.bezeichnung)}</td><td>${esc(x.name)}</td><td class="r">${x.tage}</td>
         <td class="r">${F.eur(x.summeGerundet)}</td><td class="r">${x.m.vermieter ? '–' : F.eur(x.vorauszahlungen)}</td>
         <td class="r">${saldo(x)}</td>
-        <td class="r">${x.abschlagVorschlag != null && !x.m.vermieter ? inp(`m:${x.m.id}:neuerAbschlag`, x.m.neuerAbschlag, { t: 'num', cls: 'kurz r', ph: F.num2(x.abschlagVorschlag) }) : '–'}</td>
+        <td class="r">${x.abschlagVorschlag != null && !x.m.vermieter ? `${inp(`m:${x.m.id}:neuerAbschlag`, x.m.neuerAbschlag, { t: 'num', cls: 'kurz r', ph: '–' })}<div class="leise klein">Vorschlag ${F.eur(x.abschlagVorschlag)}</div>` : '–'}</td>
       </tr>`).join('')}</tbody>
       <tfoot><tr><td colspan="3">Summe Mieter</td><td class="r">${F.eur(sumAbgerechnet)}</td><td class="r">${F.eur(sumVZ)}</td><td class="r">${F.eur(sumSaldo)}</td><td></td></tr></tfoot>
     </table></div>
-    <p class="leise klein">Neue Vorauszahlung: Vorschlag = Jahreskosten hochgerechnet auf 365 Tage ÷ 12, aufgerundet. Eigener Betrag überschreibt den Vorschlag.</p>
+    <p class="leise klein">Neue Vorauszahlung: Im Anschreiben steht sie nur, wenn Sie hier einen Betrag eintragen. Der Vorschlag (Jahreskosten hochgerechnet auf 365 Tage ÷ 12, aufgerundet) dient nur zur Orientierung.</p>
   </section>
   <section class="karte">
     <h2>Verteilung je Kostenart</h2>

@@ -125,7 +125,8 @@ export function berechne(objekt, jahr) {
     return {
       ...x, zeilen, summe, summeGerundet, vorauszahlungen: vz, saldo,
       abschlagVorschlag: vorschlag,
-      neuerAbschlag: aktivAmEnde ? (x.m.neuerAbschlag ?? vorschlag) : null,
+      // Ins Anschreiben kommt nur ein selbst eingetragener Betrag, nie der Vorschlag.
+      neuerAbschlag: aktivAmEnde ? (x.m.neuerAbschlag ?? null) : null,
     };
   });
 

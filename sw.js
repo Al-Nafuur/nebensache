@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Service Worker: App-Dateien für den Offline-Betrieb zwischenspeichern.
 // Bei jeder neuen Version VERSION erhöhen (und APP_VERSION in js/app.js).
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CACHE = `nebensache-${VERSION}`;
 const DATEIEN = [
   './',
