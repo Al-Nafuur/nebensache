@@ -59,7 +59,6 @@ button, .knopf, input, select, textarea { font: inherit; color: inherit; }
 .nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 10px 8px; color: var(--muted); cursor: pointer; white-space: nowrap; position: relative; }
 .nav button.aktiv { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
-.update { display: block; width: calc(100% - 32px); max-width: 1068px; margin: 12px auto 0; padding: 10px; border-radius: var(--radius); border: 0; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
 
 main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px 16px 32px; }
 .fuss { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); background: var(--card); }
@@ -224,7 +223,7 @@ button[disabled] { opacity: .5; cursor: default; }
   @page { size: A4; margin: 12mm 15mm 12mm 22mm; }
   :root { color-scheme: light; }
   body { background: #fff; display: block; }
-  .nicht-drucken, .kopf, .fuss, .update { display: none !important; }
+  .nicht-drucken, .kopf, .fuss { display: none !important; }
   main { padding: 0; max-width: none; }
   .druck-vorschau { overflow: visible; }
   .brief { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; break-after: page; }

@@ -7,7 +7,7 @@ import { berechne } from './calc.js';
 import * as S from './store.js';
 import { brief } from './print.js';
 
-export const APP_VERSION = '1.0.1';
+export const APP_VERSION = '1.0.2';
 const { esc } = F;
 
 let daten = S.laden();
@@ -41,6 +41,7 @@ let saveTimer = null;
 function persist(sofort = false) {
   clearTimeout(saveTimer);
   const run = () => {
+    saveTimer = null;
     const ok = S.speichern(daten);
     statusEl.textContent = ok ? 'Lokal gespeichert' : 'Speichern fehlgeschlagen!';
     statusEl.classList.toggle('fehler', !ok);
@@ -48,6 +49,9 @@ function persist(sofort = false) {
   if (sofort) run();
   else { statusEl.textContent = 'Speichert …'; saveTimer = setTimeout(run, 300); }
 }
+
+// Beim Verlassen oder Neuladen darf die letzte Eingabe nicht in der Wartezeit verloren gehen.
+window.addEventListener('pagehide', () => { if (saveTimer) persist(true); });
 
 // ------------------------------------------------------------------ Bausteine
 function inp(k, val, { t = 'text', cls = '', ph = '', attrs = '' } = {}) {
@@ -583,7 +587,6 @@ const AKTIONEN = {
     ansicht('start');
   },
   installieren: async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent = null; render(); },
-  update: () => { wartenderSW?.postMessage('skipWaiting'); },
 };
 
 async function logoLaden(file) {
@@ -676,33 +679,23 @@ beobachter.observe(main, { childList: true });
 
 // ------------------------------------------------------------------ PWA: Installation & Updates
 let installEvent = null;
-let wartenderSW = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
 
-function zeigeUpdate(sw) {
-  wartenderSW = sw;
-  const b = document.getElementById('update');
-  b.hidden = false;
-}
+// Beim Öffnen nach einer neuen Version suchen. Sie übernimmt sofort, die Seite lädt dann einmal neu.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js').then(reg => {
-    if (reg.waiting && navigator.serviceWorker.controller) zeigeUpdate(reg.waiting);
-    reg.addEventListener('updatefound', () => {
-      const nw = reg.installing;
-      nw?.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) zeigeUpdate(nw);
-      });
-    });
-  }).catch(() => { /* offline-Funktion nicht verfügbar */ });
-  let neuGeladen = false;
+  let neuLaden = !!navigator.serviceWorker.controller; // beim allerersten Besuch nicht neu laden
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (neuGeladen || !wartenderSW) return;
-    neuGeladen = true;
+    if (!neuLaden) return;
+    neuLaden = false;
     location.reload();
   });
+  navigator.serviceWorker.register('./sw.js')
+    .then(reg => reg.update())
+    .catch(() => { /* offline oder nicht unterstützt */ });
 }
 
 // ------------------------------------------------------------------ Start
 if (S.letzterFehler()) statusEl.textContent = 'Gespeicherte Daten konnten nicht gelesen werden!';
+document.getElementById('version').textContent = `Version ${APP_VERSION}`;
 S.dauerhaftAnfordern();
 render();

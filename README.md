@@ -84,7 +84,7 @@ python -m http.server 8000
 (u. a. Vergleich mit einer bestehenden Excel-Abrechnung auf Bruchteile eines Cents).
 
 **Neue Version veröffentlichen:** `VERSION` in `sw.js` und `APP_VERSION` in `js/app.js` erhöhen.
-Installierte Apps zeigen dann „Neue Version verfügbar“.
+Die App sucht bei jedem Öffnen nach einer neuen Version, übernimmt sie und lädt einmal neu.
 
 ## Veröffentlichen auf GitHub Pages
 
